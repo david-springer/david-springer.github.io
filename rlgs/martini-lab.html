@@ -1,0 +1,120 @@
+<html>
+  <head>
+  <meta name="robots" content="noindex">
+    <link rel="stylesheet" href="/css/main.css" type="text/css">
+    <link rel="stylesheet" href="/css/font_face.css" type="text/css">
+    <link href="https://unpkg.com/material-components-web@latest/dist/material-components-web.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/material-components-web@latest/dist/material-components-web.min.js"></script>
+    <style>
+      :root {
+          --mdc-theme-primary: #E1E4D1;
+          --mdc-theme-on-primary: #333;
+      }
+      .mdc-button--raised:not(:disabled), .mdc-button--unelevated:not(:disabled) {
+          background-color: var(--mdc-theme-primary,#E1E4D1);
+      }
+      table {
+        margin: 0 auto; /* Center the table */
+        border-collapse: collapse; /* Collapse table borders */
+      }
+
+      td {
+        padding: 10px; /* Add padding to cells */
+        text-align: center; /* Center content within cells */
+      }
+    </style>
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.2/css/all.css">
+    <script type="text/javascript">
+      /**
+       * Enables reservations depending on the value of `enableFlag`.
+       *
+       * @param {boolean} enableFlag Whether to enable or disable reservations.
+       * @param {string} reservationBannerId The ID of the div holding the reservations details.
+       */
+      function enableReservations(enableFlag, reservationBannerId) {
+        const reservationBannerElement = document.getElementById(reservationBannerId);
+
+        function printElement(elt, divId) {
+          console.log(elt ? `${divId} found` : `open elt ${divId} not found`);
+        }
+        // Uncomment for debugging.
+        // printElement(reservationBannerElement, reservationBannerId);
+
+        if (enableFlag) {
+          reservationBannerElement.innerHTML = `
+          <div id="reservations">
+            <button class="mdc-button mdc-button--raised reserve-button">
+              <div class="mdc-button__ripple"></div>
+              <span class="mdc-button__label">Reserve your spot(s)</span>
+            </button>
+            </div>
+          `;
+          // Set up the reservation button.
+          const reserveButton = document.querySelector(".reserve-button");
+
+          mdc.ripple.MDCRipple.attachTo(reserveButton);
+          reserveButton.addEventListener("click", function() {
+            window.open("https://venmo.com/uncleleo_nola?txn=pay&amount=33.33&note=Martini%20Lab%20%F0%9F%8D%B8%20%F0%9F%A5%BC",
+              "_blank");
+          });
+        } else {
+          reservationBannerElement.innerHTML = `
+          <div id="waitlist" style="color: #E1E4D1">
+            <h1>The next meeting is at capacity, but you can add your name to the wait list:</h1>
+            <button class="mdc-button mdc-button--raised waitlist-button">
+              <div class="mdc-button__ripple"></div>
+              <span class="mdc-button__label">Add me to the waitlist</span>
+            </button>
+          </div>
+          `;
+          // Set up the waitlist button.
+          const waitlistButton = document.querySelector(".waitlist-button");
+
+          mdc.ripple.MDCRipple.attachTo(waitlistButton);
+          waitlistButton.addEventListener("click", function() {
+            /* Encode the mailto: URL */
+            var subject = "Add me to the Martini Lab waitlist";
+            var body = "Please let me know if a spot opens up for the 2026 Martini Lab.";
+            var mailtoLink = "mailto:uncle.leos.mixed.drinks@gmail.com?subject=" + encodeURIComponent(subject) +
+                "&body=" + encodeURIComponent(body)
+            window.open(mailtoLink, "_blank");
+          });
+        }
+      }
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  </head>
+  <body style="background-color: #5B7860;">
+  <table style="width:60%;">
+    <tr>
+      <td>
+        <div style="position: relative; display: inline-block;">
+          <img src="/images/martini-lab-bg.jpg" alt="Martini Lab" style="display: block;">
+          <span style="position: absolute; top: 72pt; left: 50%; transform: translate(-50%, -50%); font-size: 72pt; color: #36454F; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7); white-space: nowrap; text-align: center;">
+            <span style="display: block; font-size: 32pt;">Uncle Leo's Mixed Drinks</span>
+            Martini Lab
+          </span>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <div id="reservations-banner">
+          <!-- This gets populated by the call to enableReservations(), below. -->
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <div style="position: relative; display: inline-block;">
+          <span style="display: block; font-size: 18pt;">8 spots left</span>
+        </div>
+      </td>
+    </tr>
+  </table>
+  <script type="text/javascript">
+    // Set up the reservations banner.
+    enableReservations(/*enableFlag=*/true, "reservations-banner");
+  </script>
+  </body>
+</html>
